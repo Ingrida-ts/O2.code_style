@@ -1,12 +1,36 @@
-<script setup></script>
+<script setup>
+const containerRef = ref(null);
+const swiper = useSwiper(containerRef);
+
+const props = defineProps({
+  slides: {
+    type: Array,
+    required: true,
+  },
+});
+</script>
 
 <template>
   <div class="ui-slider">
-    <img src="/public/img/slider-image.png" class="ui-slider__slide-image" />
+    <ClientOnly>
+      <swiper-container ref="containerRef" class="ui-slider__wrapper">
+        <swiper-slide
+          v-for="(slide, index) in slides"
+          :key="index"
+          class="ui-slider__slide"
+        >
+          <img :src="slide.image" class="ui-slider__slide-image" />
+        </swiper-slide>
+      </swiper-container>
+    </ClientOnly>
 
     <div class="ui-slider__nav">
-      <UiNavButton class="ui-slider__nav-button"> Prev </UiNavButton>
-      <UiNavButton class="ui-slider__nav-button"> Next </UiNavButton>
+      <UiNavButton prev @click="swiper.prev()" class="ui-slider__nav-button">
+        Prev
+      </UiNavButton>
+      <UiNavButton next @click="swiper.next()" class="ui-slider__nav-button">
+        Next
+      </UiNavButton>
     </div>
   </div>
 </template>
@@ -28,6 +52,10 @@
     }
   }
 
+  &__wrapper {
+    pointer-events: auto;
+  }
+
   &__nav {
     width: 100%;
     position: absolute;
@@ -38,6 +66,10 @@
     align-items: center;
     justify-content: space-between;
     z-index: 10;
+
+    &-button {
+      pointer-events: auto;
+    }
   }
 }
 </style>

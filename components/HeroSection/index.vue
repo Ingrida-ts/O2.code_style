@@ -4,6 +4,12 @@ import IconsBlockMini2 from "@/components/icons/block-mini-2.vue";
 import IconsDecor1 from "@/components/icons/decor-1.vue";
 import IconsDecor2 from "@/components/icons/decor-2.vue";
 
+const slides = [
+  { image: "/img/slider-image.png" },
+  { image: "/img/slider-image.png" },
+  { image: "/img/slider-image.png" },
+];
+
 const blocksMini = [
   {
     decorText: "Бесплатно",
@@ -25,7 +31,7 @@ const blocksMini = [
 <template>
   <div class="hero-section">
     <div class="hero-section__wrapper">
-      <Slider />
+      <Slider :slides="slides" />
       <BookCardBestseller class="hero-section__book-card--mobile" />
       <div class="hero-section__mini">
         <InfoBlockMini
